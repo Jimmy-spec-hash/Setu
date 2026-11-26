@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Pending Requests | Setu{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Pending Requests</h1>
+    <p class="muted">Incoming requests appear in FIFO arrival order; manage outgoing requests below.</p>
+  </div>
+</section>
+
+<div class="grid-2-cols">
+  <section class="card">
+    <h2>Incoming Requests</h2>
+    <div id="incoming-list" class="stack-list">
+      <div class="loading-box"><span class="spinner"></span> Loading incoming requests...</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Outgoing Requests</h2>
+    <div id="outgoing-list" class="stack-list">
+      <div class="loading-box"><span class="spinner"></span> Loading outgoing requests...</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => Setu.initRequestsPage());
+</script>
+{% endblock %}

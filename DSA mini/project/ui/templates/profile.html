@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Profile | Setu{% endblock %}
+
+{% block content %}
+<section id="profile-root" data-target-username="{{ target_username }}">
+  <div class="card loading-box"><span class="spinner"></span> Loading profile...</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => Setu.initProfilePage());
+</script>
+{% endblock %}

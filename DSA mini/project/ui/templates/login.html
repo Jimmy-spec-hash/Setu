@@ -1,0 +1,578 @@
+{% extends "base.html" %}
+{% block title %}Setu — Bridge to your campus network{% endblock %}
+
+{% block header %}
+<header class="navbar landing-navbar" id="landing-navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Setu Top">
+      <img src="/static/setu-icon-A.svg" alt="Setu logo" width="36" height="36" class="brand-logo" />
+      <span class="brand-text">Setu</span>
+    </a>
+
+    <button class="nav-toggle" id="landing-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-links landing-nav-links" id="landing-nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#how-it-works" class="nav-link">How it works</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle-btn"
+        aria-label="Toggle theme"
+        title="Toggle theme"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" id="nav-signup-cta">Sign up</button>
+    </nav>
+  </div>
+</header>
+{% endblock %}
+
+{% block main %}
+<main class="landing-page" id="top">
+  <div class="glow-blob glow-indigo" data-parallax="0.12" aria-hidden="true"></div>
+  <div class="glow-blob glow-cyan" data-parallax="-0.08" aria-hidden="true"></div>
+  <div class="glow-blob glow-mid" data-parallax="0.06" aria-hidden="true"></div>
+
+  <!-- 2. HERO (full screen) -->
+  <section class="hero-section">
+    <div class="hero-bg-layer" aria-hidden="true"></div>
+    <div class="hero-bg-fade" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="auth-shell">
+        <div class="auth-hero reveal">
+          <p class="hero-tagline">Bridge to your campus network</p>
+          <h1>Connect across <span class="gradient-text">campus</span>. Cross every gap.</h1>
+          <p class="muted hero-subtext">
+            Explore your university network, discover mutual connections, trace shortest
+            introduction paths, and follow updates from your peers.
+          </p>
+          <div class="feature-chips">
+            <span class="feature-chip">Mutual connections</span>
+            <span class="feature-chip">Shortest path</span>
+            <span class="feature-chip">People you may know</span>
+          </div>
+        </div>
+
+        <div class="card auth-card reveal" id="auth-card" style="--reveal-delay: 120ms;">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" id="tab-login" data-tab="login">Log In</button>
+            <button type="button" class="tab-btn" id="tab-signup" data-tab="signup">Sign Up</button>
+          </div>
+
+          <div id="auth-error" class="alert alert-error hidden"></div>
+
+          <form id="login-form" class="stack-form">
+            <label class="field">
+              <span>Username</span>
+              <input type="text" name="username" required placeholder="e.g. aarav_s" autocomplete="username" />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" required placeholder="Enter your password" autocomplete="current-password" />
+            </label>
+            <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+              Log In
+            </button>
+          </form>
+
+          <form id="signup-form" class="stack-form hidden">
+            <div class="grid-2">
+              <label class="field">
+                <span>Username *</span>
+                <input type="text" name="username" id="signup-username" required placeholder="aarav_s" />
+              </label>
+              <label class="field">
+                <span>Password *</span>
+                <input type="password" name="password" required placeholder="Choose a password" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Full Name *</span>
+              <input type="text" name="name" required placeholder="Aarav Sharma" />
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Programme</span>
+                <input type="text" name="programme" placeholder="B.Tech CSE" />
+              </label>
+              <label class="field">
+                <span>Year</span>
+                <input type="number" name="year" min="1" max="6" value="1" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Bio</span>
+              <textarea name="bio" rows="2" placeholder="Clubs, research interests, or what you're building..."></textarea>
+            </label>
+            <label class="field">
+              <span>Skills (comma-separated)</span>
+              <input type="text" name="skills" placeholder="Python, Algorithms, Flask" />
+            </label>
+            <button type="submit" class="btn btn-primary btn-block" id="signup-submit">
+              Create Account
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-hint">Scroll to explore ↓</a>
+  </section>
+
+  <!-- 3. WHAT IS SETU -->
+  <section id="about" class="landing-section about-section">
+    <div class="about-bg-layer" aria-hidden="true"></div>
+    <div class="about-bg-fade" aria-hidden="true"></div>
+    <div class="container about-inner">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="section-eyebrow">What is Setu</span>
+          <h2 class="section-title">Setu means <span class="gradient-text">bridge</span>.</h2>
+          <p class="muted section-copy">
+            Setu is a networking space made only for <strong>Chanakya University</strong> students—built
+            to turn isolated classrooms and clubs into one connected campus community.
+          </p>
+          <p class="muted section-copy">
+            Share projects, research ideas, and technical updates, and discover classmates and
+            seniors across programmes whom you'd otherwise never meet.
+          </p>
+        </div>
+
+        <div class="card network-art-card reveal" style="--reveal-delay: 140ms;">
+          <svg viewBox="0 0 420 260" class="network-svg" role="img" aria-label="Animated campus network showing shortest path">
+            <defs>
+              <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#06b6d4" />
+              </linearGradient>
+              <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <g class="net-edges">
+              <line x1="58" y1="150" x2="115" y2="68" />
+              <line x1="115" y1="68" x2="210" y2="54" />
+              <line x1="145" y1="185" x2="225" y2="210" />
+              <line x1="225" y1="210" x2="310" y2="195" />
+              <line x1="210" y1="54" x2="288" y2="96" />
+              <line x1="145" y1="185" x2="205" y2="122" />
+              <line x1="288" y1="96" x2="310" y2="195" />
+              <line x1="310" y1="195" x2="365" y2="118" />
+            </g>
+
+            <path
+              d="M58 150 L145 185 L288 96 L365 118"
+              class="shortest-chain-line"
+              fill="none"
+              stroke="url(#pathGrad)"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <g class="net-node node-float-a" filter="url(#nodeGlow)">
+              <circle cx="115" cy="68" r="9" />
+              <circle cx="210" cy="54" r="8" />
+              <circle cx="205" cy="122" r="8" />
+              <circle cx="225" cy="210" r="9" />
+              <circle cx="310" cy="195" r="9" />
+            </g>
+
+            <g class="net-node-active node-float-b" filter="url(#nodeGlow)">
+              <circle cx="58" cy="150" r="12" />
+              <circle cx="145" cy="185" r="11" />
+              <circle cx="288" cy="96" r="11" />
+              <circle cx="365" cy="118" r="12" />
+            </g>
+
+            <g class="net-labels">
+              <text x="58" y="178" text-anchor="middle">You</text>
+              <text x="145" y="212" text-anchor="middle">Riya</text>
+              <text x="288" y="76" text-anchor="middle">Kabir</text>
+              <text x="365" y="146" text-anchor="middle">Arjun</text>
+            </g>
+          </svg>
+          <div class="network-caption">
+            <span class="badge badge-degree-2">Shortest chain</span>
+            <span class="muted text-sm">You → Riya → Kabir → Arjun</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE PROBLEM -> SETU -->
+  <section class="landing-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Why we built this</span>
+        <h2 class="section-title">From scattered circles to one <span class="gradient-text">graph</span></h2>
+      </div>
+
+      <div class="grid-2-cols">
+        <article class="card compare-card compare-without reveal">
+          <div class="compare-label badge-muted badge">Without Setu</div>
+          <h3>Siloed across batches &amp; branches</h3>
+          <ul class="compare-list">
+            <li>You only know students in your own class or hostel wing.</li>
+            <li>Great student projects and prototypes stay hidden in local folders.</li>
+            <li>You have no idea who across campus can help with ML, systems, or design.</li>
+          </ul>
+        </article>
+
+        <article class="card compare-card compare-with reveal" style="--reveal-delay: 120ms;">
+          <div class="compare-label badge badge-degree-2">With Setu</div>
+          <h3>Connected across every department</h3>
+          <ul class="compare-list">
+            <li>Discover classmates and seniors 2 or 3 hops away via mutual connections.</li>
+            <li>Show your work on a clean, chronological feed of campus builders.</li>
+            <li>Find hackathon teammates and mentors by name, programme, and skills.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW IT WORKS -->
+  <section id="how-it-works" class="landing-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">How it works</span>
+        <h2 class="section-title">Three steps to your campus network</h2>
+      </div>
+
+      <div class="steps-row">
+        <article class="card step-card reveal">
+          <div class="step-top">
+            <span class="step-num">1</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" stroke-linecap="round" />
+              </svg>
+            </span>
+          </div>
+          <h3>Create your profile</h3>
+          <p class="muted">Add your name, programme, year, bio, and technical skills so peers can find you.</p>
+        </article>
+
+        <article class="card step-card reveal" style="--reveal-delay: 110ms;">
+          <div class="step-top">
+            <span class="step-num">2</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="7" cy="12" r="3" />
+                <circle cx="17" cy="7" r="3" />
+                <circle cx="17" cy="17" r="3" />
+                <path d="M9.6 10.7L14.4 8.3M9.6 13.3L14.4 15.7" />
+              </svg>
+            </span>
+          </div>
+          <h3>Connect</h3>
+          <p class="muted">Send connection requests, accept incoming invites in FIFO order, and grow your graph.</p>
+        </article>
+
+        <article class="card step-card reveal" style="--reveal-delay: 220ms;">
+          <div class="step-top">
+            <span class="step-num">3</span>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8L3.5 9.1l5.9-.8z" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+          <h3>Discover and share</h3>
+          <p class="muted">Get ranked suggestions, post your latest projects, and read your connections' feed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FEATURES GRID (6 cards) -->
+  <section id="features" class="landing-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Built on real DSA</span>
+        <h2 class="section-title">Everything you need to navigate <span class="gradient-text">campus</span></h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="card feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="8" r="3.5" />
+              <circle cx="16" cy="9" r="3" />
+              <path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5" stroke-linecap="round" />
+              <path d="M15 15c2 .3 4 1.6 5 4.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Mutual connections</h3>
+          <p class="muted">Instantly see the exact friends you share with any student on campus.</p>
+        </article>
+
+        <article class="card feature-card reveal" style="--reveal-delay: 70ms;">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="12" cy="12" r="1" fill="currentColor" />
+            </svg>
+          </div>
+          <h3>Degrees of connection</h3>
+          <p class="muted">Clear 1st, 2nd, and 3rd-degree badges computed via bounded BFS.</p>
+        </article>
+
+        <article class="card feature-card reveal" style="--reveal-delay: 140ms;">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="5" cy="17" r="2.5" />
+              <circle cx="12" cy="7" r="2.5" />
+              <circle cx="19" cy="15" r="2.5" />
+              <path d="M6.8 15L10.3 9M13.7 8.8L17.4 13" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Shortest introduction path</h3>
+          <p class="muted">See who can introduce you cleanly: <span class="mini-chain">You → Riya → Arjun</span>.</p>
+        </article>
+
+        <article class="card feature-card reveal" style="--reveal-delay: 210ms;">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4" stroke-linecap="round" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <h3>People you may know</h3>
+          <p class="muted">2-hop recommendations ranked by Jaccard similarity and mutual connections.</p>
+        </article>
+
+        <article class="card feature-card reveal" style="--reveal-delay: 280ms;">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path d="M8 9h8M8 13h8M8 17h5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Connections home feed</h3>
+          <p class="muted">Chronological updates merged from your connections' posts using a min-heap.</p>
+        </article>
+
+        <article class="card feature-card reveal" style="--reveal-delay: 350ms;">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4.5 4.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Instant prefix search</h3>
+          <p class="muted">Live autocomplete suggestions as you type any student's name or username.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MOCK PREVIEW -->
+  <section class="landing-section">
+    <div class="container">
+      <div class="section-head section-head-centered reveal">
+        <span class="section-eyebrow">Inside Setu</span>
+        <h2 class="section-title">Designed for clarity, built for speed</h2>
+      </div>
+
+      <div class="browser-frame reveal" aria-label="Non-interactive preview of Setu profile and post">
+        <div class="browser-bar">
+          <div class="browser-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser-url">setu.chanakya.edu/profile/arjun_m</div>
+        </div>
+
+        <div class="browser-body">
+          <div class="mock-grid">
+            <div class="card card-nested mock-profile">
+              <div class="row-between" style="align-items:flex-start;">
+                <div class="row-gap">
+                  <span class="avatar">AM</span>
+                  <div>
+                    <div class="profile-name-row">
+                      <strong>Arjun Mehta</strong>
+                      <span class="badge badge-degree-2">2nd</span>
+                    </div>
+                    <div class="muted text-sm">@arjun_m · B.Tech CSE · Year 3</div>
+                  </div>
+                </div>
+                <span class="btn btn-primary btn-sm mock-btn">Connect</span>
+              </div>
+              <p class="muted text-sm" style="margin:0.75rem 0;">
+                Building graph compilers &amp; low-latency campus tools. Looking for UI &amp; ML teammates.
+              </p>
+              <div class="skills-row" style="margin-bottom:0.85rem;">
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">Graphs</span>
+                <span class="skill-pill">Rust</span>
+              </div>
+              <div class="mock-chain-box">
+                <span class="muted text-sm">Shortest path</span>
+                <div class="chain-box">
+                  <span class="chain-node">You</span>
+                  <span class="chain-arrow">→</span>
+                  <span class="chain-node">Riya</span>
+                  <span class="chain-arrow">→</span>
+                  <span class="chain-node">Arjun</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-nested mock-post">
+              <div class="row-gap">
+                <span class="avatar">RK</span>
+                <div>
+                  <strong>Riya Kulkarni</strong>
+                  <div class="muted text-sm">@riya_k · 18 mins ago</div>
+                </div>
+              </div>
+              <p class="post-text">
+                Just shipped our campus shuttle tracker prototype using BFS route stops and
+                live telemetry. Looking for one frontend builder for Friday's demo!
+              </p>
+              <div class="skills-row" style="margin-top:0.9rem;">
+                <span class="badge badge-muted">3 mutual connections</span>
+                <span class="badge badge-degree-1">1st</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. WHO IS IT FOR -->
+  <section class="landing-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Who is it for</span>
+        <h2 class="section-title">Made for every student at Chanakya University</h2>
+      </div>
+
+      <div class="steps-row who-grid">
+        <article class="card reveal">
+          <h3>Project builders</h3>
+          <p class="muted">Share your side projects, lab prototypes, and open-source repos with peers who care.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 100ms;">
+          <h3>Hackathon teams</h3>
+          <p class="muted">Find teammates across branches by filtering through skills and mutual connections.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 200ms;">
+          <h3>Curious first-years</h3>
+          <p class="muted">Bridge the gap to seniors, club leads, and mentors from day one on campus.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section id="faq" class="landing-section">
+    <div class="container">
+      <div class="section-head section-head-centered reveal">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 class="section-title">Quick answers</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="card faq-item reveal">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Is it free?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p class="muted">Yes—Setu is completely free for Chanakya University students, with no ads or paid tiers.</p>
+          </div>
+        </div>
+
+        <div class="card faq-item reveal" style="--reveal-delay: 70ms;">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Who can join?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p class="muted">Any student at Chanakya University across any programme or academic year can create a profile and connect.</p>
+          </div>
+        </div>
+
+        <div class="card faq-item reveal" style="--reveal-delay: 140ms;">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Is my password safe?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p class="muted">Yes. Passwords are stored only as salted hashes (PBKDF2-HMAC-SHA256 with a random per-user salt), never plain text.</p>
+          </div>
+        </div>
+
+        <div class="card faq-item reveal" style="--reveal-delay: 210ms;">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Can I delete my posts?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p class="muted">Yes, you can delete any post you created at any time directly from your Home Feed or Profile page.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FINAL CTA -->
+  <section class="landing-section">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <div>
+          <h2>Ready to build your bridge?</h2>
+          <p>Create your student profile in seconds and start connecting across campus.</p>
+        </div>
+        <button type="button" class="btn btn-cta-white" id="final-signup-cta">Create your account</button>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer landing-footer">
+  <div class="container footer-inner">
+    <span class="footer-brand">
+      <img src="/static/setu-icon-A.svg" alt="Setu logo" width="32" height="32" class="footer-logo" />
+      <span class="brand-text">Setu</span>
+      <span class="muted text-sm">· Setu: Bridge to your campus network</span>
+    </span>
+    <span class="muted text-sm">Built at Chanakya University, School of Engineering</span>
+  </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    Setu.initAuthPage();
+    Setu.initLandingPage();
+  });
+</script>
+{% endblock %}

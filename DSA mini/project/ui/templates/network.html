@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My Network | Setu{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>My Network</h1>
+    <p class="muted">Accepted 1st-degree connections across campus.</p>
+  </div>
+  <a href="/suggestions" class="btn btn-outline">Find More Peers</a>
+</section>
+
+<section id="network-container" class="cards-grid">
+  <div class="card loading-box"><span class="spinner"></span> Loading connections...</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => Setu.initNetworkPage());
+</script>
+{% endblock %}

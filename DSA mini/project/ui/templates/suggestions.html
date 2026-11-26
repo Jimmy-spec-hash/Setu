@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}People You May Know | Setu{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>People You May Know</h1>
+    <p class="muted">2nd-degree students ranked by Jaccard similarity and mutual connections.</p>
+  </div>
+</section>
+
+<section id="suggestions-container" class="cards-grid">
+  <div class="card loading-box"><span class="spinner"></span> Computing suggestions...</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => Setu.initSuggestionsPage());
+</script>
+{% endblock %}

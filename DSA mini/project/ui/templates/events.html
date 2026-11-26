@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Events &amp; Competitions | Setu{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Events &amp; Competitions</h1>
+    <p class="muted">Hackathons, coding contests, workshops, seminars, and campus deadlines.</p>
+  </div>
+  <button type="button" class="btn btn-primary" id="toggle-create-event-btn">+ Create event</button>
+</section>
+
+<div id="event-warning-banner" class="alert alert-warning hidden" role="status"></div>
+
+<section id="create-event-card" class="card hidden" style="margin-bottom: 1.25rem;">
+  <div class="card-header-row" style="margin-bottom: 0.75rem;">
+    <h2 style="margin: 0;">Create event</h2>
+    <button type="button" class="btn btn-ghost btn-sm" id="close-create-event-btn">Close</button>
+  </div>
+  <div id="create-event-error" class="alert alert-error hidden"></div>
+  <form id="create-event-form" class="stack-form">
+    <div class="grid-2">
+      <label class="field">
+        <span>Title *</span>
+        <input type="text" name="title" required placeholder="e.g. Chanakya Spring Hackathon" />
+      </label>
+      <label class="field">
+        <span>Type *</span>
+        <select name="type" required>
+          <option value="Hackathon">Hackathon</option>
+          <option value="Competition">Competition</option>
+          <option value="Workshop">Workshop</option>
+          <option value="Seminar">Seminar</option>
+          <option value="Club Event">Club Event</option>
+          <option value="Deadline">Deadline</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid-3">
+      <label class="field">
+        <span>Date *</span>
+        <input type="date" name="date" required />
+      </label>
+      <label class="field">
+        <span>Start time *</span>
+        <input type="time" name="start_time" required value="10:00" />
+      </label>
+      <label class="field">
+        <span>End time *</span>
+        <input type="time" name="end_time" required value="12:00" />
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Venue *</span>
+      <input type="text" name="venue" required placeholder="e.g. Innovation Lab, Block B" />
+    </label>
+
+    <label class="field">
+      <span>Description</span>
+      <textarea name="description" rows="2" placeholder="What should participants bring or prepare?"></textarea>
+    </label>
+
+    <div class="btn-group">
+      <button type="submit" class="btn btn-primary" id="create-event-submit">Publish Event</button>
+      <button type="button" class="btn btn-ghost" id="cancel-create-event-btn">Cancel</button>
+    </div>
+  </form>
+</section>
+
+<div class="events-layout">
+  <section class="card calendar-card">
+    <div class="calendar-header">
+      <button type="button" class="btn btn-outline btn-sm" id="cal-prev-btn" aria-label="Previous month">← Prev</button>
+      <h2 id="cal-month-title" style="margin: 0;">Loading...</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="cal-next-btn" aria-label="Next month">Next →</button>
+    </div>
+
+    <div class="calendar-weekdays" aria-hidden="true">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+
+    <div id="calendar-grid" class="calendar-grid">
+      <div class="loading-box" style="grid-column: 1 / -1;"><span class="spinner"></span> Loading calendar...</div>
+    </div>
+
+    <div id="day-events-panel" class="day-events-panel">
+      <h3 id="day-events-heading">Select a date</h3>
+      <div id="day-events-list" class="stack-list">
+        <p class="muted text-sm">Click any highlighted date on the calendar to inspect that day's schedule.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack-list">
+    <div class="card">
+      <div class="card-header-row" style="margin-bottom: 0.75rem; flex-wrap: wrap;">
+        <h2 style="margin: 0;">Upcoming Events</h2>
+      </div>
+      <div id="event-type-filters" class="filter-chips">
+        <button type="button" class="pill-tab active" data-type="">All</button>
+        <button type="button" class="pill-tab" data-type="Hackathon">Hackathon</button>
+        <button type="button" class="pill-tab" data-type="Competition">Competition</button>
+        <button type="button" class="pill-tab" data-type="Workshop">Workshop</button>
+        <button type="button" class="pill-tab" data-type="Seminar">Seminar</button>
+        <button type="button" class="pill-tab" data-type="Club Event">Club Event</button>
+        <button type="button" class="pill-tab" data-type="Deadline">Deadline</button>
+      </div>
+    </div>
+
+    <div id="upcoming-events-list" class="stack-list">
+      <div class="card loading-box"><span class="spinner"></span> Loading upcoming events...</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => Setu.initEventsPage());
+</script>
+{% endblock %}
